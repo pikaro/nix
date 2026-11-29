@@ -1,5 +1,6 @@
 {
   self,
+  inputs,
   sysInfo,
   utils,
   lib,
@@ -70,6 +71,13 @@
   };
 
   environment = {
+    etc = {
+      "codex".source = "${inputs.agents}/config/codex";
+      # WARNING: This ONLY affects Linux via sbx
+      #          Currently not using Claude on the Mac so this is not an issue
+      "claude-code".source = "${inputs.agents}/config/claude";
+    };
+
     shellAliases = {
       "cat" = "bat --paging=never";
       "d" = "docker";

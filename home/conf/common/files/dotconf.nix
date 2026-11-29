@@ -13,9 +13,6 @@
   ".inputrc".source = "${inputs.dotconf}/.inputrc";
   ".config/ruff/ruff.toml".source = "${inputs.dotconf}/ruff.toml";
 
-  ".codex/hooks.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/${config.home.username}/.config/agents/hooks.json";
-  ".codex/rules".source = config.lib.file.mkOutOfStoreSymlink "/Users/${sysInfo.user}/.config/agents/rules";
-
   ".config/karabiner/karabiner.json".source = "${inputs.dotconf}/karabiner.json";
   ".config/aerospace/aerospace.toml".source = "${inputs.dotconf}/aerospace.toml";
 
@@ -33,20 +30,5 @@
     BasedOnStyle: LLVM
     IndentWidth: 4
     ColumnLimit: 80
-  '';
-
-  ".copilot-tools.json".text = ''
-    {
-      "shell": [
-        "ls",
-        "grep",
-        "rg",
-        "sed",
-        "awk",
-        "bat",
-        "cat",
-        "git"
-      ]
-    }
   '';
 }
