@@ -1,7 +1,8 @@
 {pkgs}:
 with pkgs; [
   ansible-lint
-  hadolint
+  # FIXME: BROKEN
+  # hadolint
   kubeconform
   kubent
   shellcheck
