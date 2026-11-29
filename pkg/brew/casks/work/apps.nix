@@ -3,8 +3,9 @@
   "1password-cli"
   "amazon-chime"
   "claude"
-  "microsoft-teams"
-  "microsoft-excel"
-  "microsoft-word"
   "google-chrome@canary"
+  "microsoft-excel"
+  "microsoft-teams"
+  "microsoft-word"
+  "remote-desktop-manager"
 ]

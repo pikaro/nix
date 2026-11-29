@@ -1,20 +1,10 @@
-{
-  lib,
-  sysInfo,
-  ...
-}: let
-  isWork = (sysInfo.profile or "") == "work";
-in {
+{sysInfo, ...}: {
   enable = true;
   settings = {
     core = {
-      pager = "delta --pager='ov -F'";
-    };
-    pager = {
-      show = "delta --pager='ov -F --header 3'";
+      pager = "delta";
     };
     delta = {
-      navigate = true;
       file-style = "yellow";
     };
     alias = {
@@ -103,7 +93,6 @@ in {
     enable = true;
   };
   signing = {
-    # format is retired, kept giving warnings
     format = null;
   };
 }

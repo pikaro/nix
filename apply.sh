@@ -1,5 +1,15 @@
 #!/usr/bin/env bash
 
+if [ ! -e "${HOME}/.local/gitbin" ]; then
+    echo "WARNING: Re-linking gitbin"
+    ln -s ~/src/dre/dotfiles/dotbin ~/.local/gitbin
+fi
+
+if [ ! -e "${HOME}/.local/shell-include" ]; then
+    echo "WARNING: Re-linking shell-include"
+    ln -s ~/src/dre/dotfiles/dotinc ~/.local/shell-include
+fi
+
 # shellcheck source=../dotinc/entrypoint.sh
 . "${HOME}/.local/shell-include/entrypoint.sh"
 

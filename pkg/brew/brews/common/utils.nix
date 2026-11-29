@@ -11,7 +11,6 @@
   "pinentry-touchid"
   # FIXME: OUTDATED in Nix
   "prek"
-  "qman"
   # FIXME: OUTDATED in Nix
   "tree-sitter-cli"
   # FIXME: OUTDATED in Nix

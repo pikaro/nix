@@ -11,11 +11,12 @@ with pkgs; [
   jless
   marp-cli
   mcp-proxy
-  # md2pdf
+  md2pdf
   mermaid-cli
   nix-tree
   pandoc
-  plantuml
+  # FIXME: BROKEN
+  # plantuml
   rlwrap
   sketchybar
   sqlite

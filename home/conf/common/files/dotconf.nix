@@ -1,5 +1,5 @@
 {
-config,
+  config,
   inputs,
   sysInfo,
   ...
@@ -13,17 +13,8 @@ config,
   ".inputrc".source = "${inputs.dotconf}/.inputrc";
   ".config/ruff/ruff.toml".source = "${inputs.dotconf}/ruff.toml";
 
-  # Source from ~/.config/agents mounted above
   ".codex/hooks.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/${config.home.username}/.config/agents/hooks.json";
   ".codex/rules".source = config.lib.file.mkOutOfStoreSymlink "/Users/${sysInfo.user}/.config/agents/rules";
-
-  ".config/qman/qman.conf".text = ''
-    [misc]
-    groff_path=/opt/homebrew/bin/groff
-    system_type=darwin
-    apropos_path=/usr/local/bin/fakeapropos
-    whatis_path=/usr/local/bin/fakewhatis
-  '';
 
   ".config/karabiner/karabiner.json".source = "${inputs.dotconf}/karabiner.json";
   ".config/aerospace/aerospace.toml".source = "${inputs.dotconf}/aerospace.toml";

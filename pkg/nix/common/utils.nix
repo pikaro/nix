@@ -17,7 +17,7 @@ with pkgs; [
   jq
   kustomize
   nmap
-  ov
+  moor
   poppler-utils
   pstree
   ripgrep
