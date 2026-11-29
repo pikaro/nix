@@ -3,11 +3,11 @@
     "agents": {
       "flake": false,
       "locked": {
-        "lastModified": 1795964304,
-        "narHash": "sha256-q1Eq68PV42TI+OL9ts8gIB8g+qFcajYAK56UICkJb94=",
+        "lastModified": 1795985219,
+        "narHash": "sha256-lWOakX676FrTmmUsx/JwvfkitAjFsyzteGHzF5e/3Dc=",
         "owner": "pikaro",
         "repo": "agents",
-        "rev": "09920c752b83f8783e1fc3b9ee89d30c2af8372e",
+        "rev": "6290cf7e78225a99a589ab74313b4742786046a4",
         "type": "github"
       },
       "original": {
