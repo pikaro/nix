@@ -1,5 +1,7 @@
 [
   "arduino-ide"
+  "audacity"
+  "blackhole-2ch"
   "chatgpt"
   "joplin"
   "kicad"
