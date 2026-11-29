@@ -11,7 +11,8 @@
       # WARNING: Gets added BEFORE ~/.zprofile / ~/.zshrc
     ];
     shellAliases = {
-      fv = "source $HOME/.local/gitbin/_fv";
+      claude = "agent claude";
+      codex = "agent codex";
     };
 
     # FIXME: How to COPY files which MacOS requires to be physical files instead of symlinks?

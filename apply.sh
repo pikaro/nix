@@ -41,13 +41,13 @@ while getopts "uU" opt; do
 done
 shift "$((OPTIND - 1))"
 
-# Cleaning can remove ~/.local/gitbin while this script still needs nixlink
+# Use the same checkout for stash push and pop across the generation switch
 NIXLINK="${HOME}/src/dre/dotfiles/dotbin/nixlink"
 stash_status=0
 "${NIXLINK}" stash push --exit-code || stash_status=$?
 if ((stash_status == 2)); then
     trap '"${NIXLINK}" stash pop || _error "Could not restore local links. Retry nixlink stash pop."' EXIT
-    _log "Cleaning local symlinks"
+    _log "Restoring Home Manager links before the rebuild"
     "${NIXLINK}" clean
 elif ((stash_status != 0)); then
     exit "${stash_status}"

@@ -1,4 +1,32 @@
-{...}: {
+{
+  lib,
+  utils,
+  sysInfo,
+  ...
+}: let
+  zshNamedDirectoriesCommonMap = {
+    "c" = "$HOME/.config";
+    "b" = "$HOME/src/dre/dotfiles/dotbin";
+    "i" = "$HOME/src/dre/dotfiles/dotinc";
+    "a" = "$HOME/src/dre/dotfiles/agents";
+    "v" = "$HOME/src/dre/dotfiles/nvim";
+    "n" = "$HOME/src/dre/dotfiles/nix";
+  };
+  zshNamedDirectoriesHostMaps = {
+    home = {
+      "k" = "$HOME/src/dre/k8s";
+      "t" = "$HOME/src/dre/terraform";
+    };
+    work = {
+      "t" = "$HOME/src/gdn/terraform";
+    };
+  };
+  zshNamedDirectoriesMap = zshNamedDirectoriesCommonMap // zshNamedDirectoriesHostMaps.${sysInfo.profile};
+  zshNamedDirectories =
+    utils.misc.formatListJoin "hash -d %s"
+    (lib.mapAttrsToList (name: path: ''${name}="${path}"'') zshNamedDirectoriesMap)
+    "\n";
+in {
   enable = true;
   enableCompletion = true;
   # FIXME: What is this from docs?
@@ -25,6 +53,8 @@
     stty -ixon
 
     bindkey '^[[3~' delete-char
+
+    ${zshNamedDirectories}
 
     . ~/.local/shell-include/entrypoint.sh;
   '';
