@@ -20,11 +20,11 @@
     "dotbin": {
       "flake": false,
       "locked": {
-        "lastModified": 1795991849,
-        "narHash": "sha256-e2x4lm1A8PlE8OElXUPggWXVYTSmP2UTG1iZqUNnYww=",
+        "lastModified": 1795995240,
+        "narHash": "sha256-Dc3iKwzHejofK3QtsLogFYkcrO3WLRFPaVrARbvQyfA=",
         "owner": "pikaro",
         "repo": "dotbin",
-        "rev": "4e5dcaf8c56f9c9d412f657314af3cef079d1f4b",
+        "rev": "7f9fef684cc4b91c99613804317eaab521612084",
         "type": "github"
       },
       "original": {
@@ -54,11 +54,11 @@
     "dotinc": {
       "flake": false,
       "locked": {
-        "lastModified": 1795991894,
-        "narHash": "sha256-eXtnmdOZi2t+e/W19Fgs0yEtPbIHwZDg1ygtqopshTk=",
+        "lastModified": 1795994101,
+        "narHash": "sha256-9ZH2U0UfeY1xYEncUDDPLoJK3XIjqfmd897aXHIVlo8=",
         "owner": "pikaro",
         "repo": "dotinc",
-        "rev": "5927de5856eb552593b55e6333c366fc8f28bd7f",
+        "rev": "4d4bc543b0073fac00f4ff84a8318aa0ddacfc9d",
         "type": "github"
       },
       "original": {
