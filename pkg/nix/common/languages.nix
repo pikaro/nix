@@ -41,6 +41,7 @@ with pkgs; [
           tabulate
           tkinter
           numpy
+          rich
         ]
     )
   )

@@ -22,19 +22,46 @@ SYSTEM_FLAKES=(
     "home-manager"
 )
 
-_log "Cleaning local symlinks"
-nixlink clean
+UPDATE_ALL=0
+UPDATE_REPOS=0
+
+while getopts "uU" opt; do
+    case $opt in
+    u)
+        UPDATE_ALL=1
+        ;;
+    U)
+        UPDATE_REPOS=1
+        ;;
+    *)
+        echo "Usage: $0 [-u] [-U] [-- darwin-rebuild arguments]" >&2
+        exit 1
+        ;;
+    esac
+done
+shift "$((OPTIND - 1))"
+
+# Cleaning can remove ~/.local/gitbin while this script still needs nixlink
+NIXLINK="${HOME}/src/dre/dotfiles/dotbin/nixlink"
+stash_status=0
+"${NIXLINK}" stash push --exit-code || stash_status=$?
+if ((stash_status == 2)); then
+    trap '"${NIXLINK}" stash pop || _error "Could not restore local links. Retry nixlink stash pop."' EXIT
+    _log "Cleaning local symlinks"
+    "${NIXLINK}" clean
+elif ((stash_status != 0)); then
+    exit "${stash_status}"
+fi
 
 _log "Updating nix channels"
 
-if [ "${1:-}" = "-u" ]; then
+if [ "${UPDATE_ALL}" -eq 1 ]; then
     git pull
     _log "Updating all flakes"
     nix flake update
-    shift
 fi
 
-if [ "${1:-}" = "-U" ]; then
+if [ "${UPDATE_REPOS}" -eq 1 ]; then
     git pull
     SYSTEM_FLAKES_JSON="$(printf '%s\n' "${SYSTEM_FLAKES[@]}" | jq -R . | jq -s .)"
     FLAKES="$(nix flake metadata --json |
@@ -46,11 +73,14 @@ if [ "${1:-}" = "-U" ]; then
 
     # shellcheck disable=SC2086
     nix flake update $FLAKES || { _fatal "Failed to update flakes: $FLAKES"; }
-    shift
 fi
 
 _log "Rebuilding nix-darwin configuration"
 sudo darwin-rebuild switch --flake . "$@"
+if ((stash_status == 2)); then
+    trap - EXIT
+    "${NIXLINK}" stash pop
+fi
 
 if git diff --quiet flake.lock; then
     _log "No changes in flake.lock"
