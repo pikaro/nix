@@ -11,6 +11,8 @@
     "a" = "$HOME/src/dre/dotfiles/agents";
     "v" = "$HOME/src/dre/dotfiles/nvim";
     "n" = "$HOME/src/dre/dotfiles/nix";
+    "bar" = "$HOME/src/dre/dotfiles/sketchybar";
+    "kitty" = "$HOME/src/dre/dotfiles/kitty";
   };
   zshNamedDirectoriesHostMaps = {
     home = {
@@ -19,6 +21,7 @@
     };
     work = {
       "t" = "$HOME/src/gdn/terraform";
+      "lz" = "$HOME/src/gdn/terraform/landing-zone";
     };
   };
   zshNamedDirectoriesMap = zshNamedDirectoriesCommonMap // zshNamedDirectoriesHostMaps.${sysInfo.profile};
@@ -56,7 +59,11 @@ in {
 
     ${zshNamedDirectories}
 
-    . ~/.local/shell-include/entrypoint.sh;
+    . ~/.local/shell-include/entrypoint.sh
+
+    if [ -f ~/.zshrc.local ]; then
+      . ~/.zshrc.local
+    fi
   '';
 
   envExtra = ''
