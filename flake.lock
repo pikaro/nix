@@ -20,11 +20,11 @@
     "dotbin": {
       "flake": false,
       "locked": {
-        "lastModified": 1795995240,
-        "narHash": "sha256-Dc3iKwzHejofK3QtsLogFYkcrO3WLRFPaVrARbvQyfA=",
+        "lastModified": 1795995901,
+        "narHash": "sha256-QeNIrTsA400GO9yEYIpVCqN/yorGcK3lF9lzM1Vt94M=",
         "owner": "pikaro",
         "repo": "dotbin",
-        "rev": "7f9fef684cc4b91c99613804317eaab521612084",
+        "rev": "d3bde8e4b6076f92fd9dea4cdd6c0ce11b4d3d21",
         "type": "github"
       },
       "original": {
