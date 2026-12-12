@@ -17,6 +17,17 @@
       allowUnfree = true;
       allowUnfreePredicate = pkg: true;
     };
+    # Every file in patches/<package>/ is applied to that package, in file name order
+    overlays = [
+      (final: prev: let
+        packageDirs = lib.filterAttrs (name: type: type == "directory") (builtins.readDir ./patches);
+        patchPackage = package: _:
+          prev.${package}.overrideAttrs (old: {
+            patches = (old.patches or []) ++ lib.filesystem.listFilesRecursive ./patches/${package};
+          });
+      in
+        lib.mapAttrs patchPackage packageDirs)
+    ];
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
@@ -56,7 +67,7 @@
     ];
     dns = [
       "127.0.0.1"
-      "9.9.9.9"
+      "9.9.9.11"
       "1.1.1.1"
     ];
   };

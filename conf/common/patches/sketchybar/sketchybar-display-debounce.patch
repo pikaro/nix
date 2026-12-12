@@ -1,0 +1,56 @@
+diff --git a/src/display.c b/src/display.c
+index f0b34ba..20be73b 100644
+--- a/src/display.c
++++ b/src/display.c
+@@ -21,26 +21,39 @@ static void brightness_handler(void* notification_center, uint32_t did, void* na
+   }
+ }
+ 
+-static DISPLAY_EVENT_HANDLER(display_handler) {
+-  if (flags & kCGDisplayAddFlag) {
+-    struct event event = { (void *)(intptr_t) did, DISPLAY_ADDED };
++// Every reconfiguration event makes the bar manager destroy and recreate all
++// item windows on all displays. macOS sends one callback per display and
++// change kind, often a dozen per plug or wake, while the WindowServer is busy
++// reconfiguring, so the rebuilds are coalesced into one after a quiet period
++#define DISPLAY_REBUILD_DELAY_NS (1000ull * NSEC_PER_MSEC)
++static uint64_t g_display_rebuild_generation = 0;
++
++static void display_schedule_rebuild(uint32_t did) {
++  uint64_t generation = ++g_display_rebuild_generation;
++  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, DISPLAY_REBUILD_DELAY_NS),
++                 dispatch_get_main_queue(),
++                 ^{
++    if (generation != g_display_rebuild_generation) return;
++    struct event event = { (void *)(intptr_t) did, DISPLAY_RESIZED };
+     event_post(&event);
++  });
++}
+ 
++static DISPLAY_EVENT_HANDLER(display_handler) {
++  if (flags & kCGDisplayBeginConfigurationFlag) return;
++
++  if (flags & kCGDisplayAddFlag) {
+     if (g_brightness_events && DisplayServicesCanChangeBrightness(did))
+       DisplayServicesRegisterForBrightnessChangeNotifications(did, did, (void*)brightness_handler);
+   } else if (flags & kCGDisplayRemoveFlag) {
+-    struct event event = { (void *)(intptr_t) did, DISPLAY_REMOVED };
+-    event_post(&event);
+-
+     if (g_brightness_events && DisplayServicesCanChangeBrightness(did))
+       DisplayServicesUnregisterForBrightnessChangeNotifications(did, did);
+-  } else if (flags & kCGDisplayMovedFlag) {
+-    struct event event = { (void *)(intptr_t) did, DISPLAY_MOVED };
+-    event_post(&event);
+-  } else if (flags & kCGDisplayDesktopShapeChangedFlag) {
+-    struct event event = { (void *)(intptr_t) did, DISPLAY_RESIZED };
+-    event_post(&event);
++  } else if (!(flags & (kCGDisplayMovedFlag
++                        | kCGDisplayDesktopShapeChangedFlag))) {
++    return;
+   }
++
++  display_schedule_rebuild(did);
+ }
+ 
+ CFStringRef display_uuid(uint32_t did) {
