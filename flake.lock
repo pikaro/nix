@@ -156,6 +156,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-stable": {
+      "locked": {
+        "lastModified": 1797044491,
+        "narHash": "sha256-vFGOZM+fw6iLKeQuDko7RRlLx91Z9xZphRCwkev2jJc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "5160d23fef324a7b170031828ec09dba6cf78e31",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nvim": {
       "flake": false,
       "locked": {
@@ -184,6 +200,7 @@
         "kitty": "kitty",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-stable": "nixpkgs-stable",
         "nvim": "nvim",
         "sketchybar": "sketchybar",
         "sketchybar-app-font": "sketchybar-app-font",

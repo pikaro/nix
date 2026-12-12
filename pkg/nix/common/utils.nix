@@ -16,6 +16,7 @@ with pkgs; [
   kubernetes-helm
   jq
   kustomize
+  ncdu
   nmap
   moor
   poppler-utils

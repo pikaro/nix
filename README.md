@@ -29,4 +29,15 @@ curl \
 - Close and reopen the terminal
 - Run `./apply.sh -u`
 - Reboot
-- For future changes, run `apply.sh [-u]`
+- For future changes, run `./apply.sh`. It builds the system before it activates anything.
+  - `-u` also updates all flake inputs, Homebrew packages and App Store apps
+  - `-U` also updates only the dotfile inputs
+  - If the build fails, the running system and `flake.lock` stay as they are
+
+To test whether the system still builds with additional packages, without installing them:
+
+```bash
+./build-with.sh hadolint python314Packages.httpx
+```
+
+`-n` only evaluates the system and lists what would be built and downloaded.

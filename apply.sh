@@ -18,6 +18,7 @@ set -eEuo pipefail
 SYSTEM_FLAKES=(
     "root"
     "nixpkgs"
+    "nixpkgs-stable"
     "nix-darwin"
     "home-manager"
 )
@@ -53,16 +54,21 @@ elif ((stash_status != 0)); then
     exit "${stash_status}"
 fi
 
-_log "Updating nix channels"
+if ((UPDATE_ALL || UPDATE_REPOS)); then
+    git pull
+fi
+
+# Updates go to a copy, which replaces flake.lock only once the system builds
+# Nix rejects lock file paths through symlinks, such as /var on macOS
+LOCK_CANDIDATE="$(realpath "$(mktemp)")"
+cp flake.lock "${LOCK_CANDIDATE}"
 
 if [ "${UPDATE_ALL}" -eq 1 ]; then
-    git pull
     _log "Updating all flakes"
-    nix flake update
+    nix flake update --reference-lock-file "${LOCK_CANDIDATE}" --output-lock-file "${LOCK_CANDIDATE}"
 fi
 
 if [ "${UPDATE_REPOS}" -eq 1 ]; then
-    git pull
     SYSTEM_FLAKES_JSON="$(printf '%s\n' "${SYSTEM_FLAKES[@]}" | jq -R . | jq -s .)"
     FLAKES="$(nix flake metadata --json |
         jq -r --argjson system "${SYSTEM_FLAKES_JSON}" '(.locks.nodes | keys -
@@ -72,10 +78,24 @@ if [ "${UPDATE_REPOS}" -eq 1 ]; then
     _log "Updating flakes: ${FLAKES:-none}"
 
     # shellcheck disable=SC2086
-    nix flake update $FLAKES || { _fatal "Failed to update flakes: $FLAKES"; }
+    nix flake update --reference-lock-file "${LOCK_CANDIDATE}" --output-lock-file "${LOCK_CANDIDATE}" $FLAKES || { _fatal "Failed to update flakes: $FLAKES"; }
 fi
 
-_log "Rebuilding nix-darwin configuration"
+_log "Building nix-darwin configuration"
+if ! nix build ".#darwinConfigurations.$(scutil --get LocalHostName).system" \
+    --reference-lock-file "${LOCK_CANDIDATE}" --output-lock-file "${LOCK_CANDIDATE}" --keep-going --no-link; then
+    rm -f "${LOCK_CANDIDATE}"
+    _fatal "Build failed. The system and flake.lock are unchanged."
+fi
+cat "${LOCK_CANDIDATE}" >flake.lock
+rm -f "${LOCK_CANDIDATE}"
+
+if [ "${UPDATE_ALL}" -eq 1 ]; then
+    _log "Updating Homebrew"
+    brew update
+fi
+
+_log "Activating nix-darwin configuration"
 sudo darwin-rebuild switch --flake . "$@"
 if ((stash_status == 2)); then
     trap - EXIT
@@ -90,15 +110,17 @@ else
     git commit -m "Update flake.lock"
 fi
 
+if [ "${UPDATE_ALL}" -eq 1 ]; then
+    _log "Upgrading Homebrew packages"
+    brew upgrade
+    _log "Upgrading App Store apps"
+    mas upgrade
+fi
+
 _log "Cleaning up brew"
 brew cleanup --prune=all
-_log "Deleting old profile entries"
-sudo -i nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 7d
-_log "Cleaning up old nix generations"
-nix-env --delete-generations old
-sudo nix-env --delete-generations old
-_log "Collecting nix garbage"
-nix-collect-garbage -d
-sudo nix-collect-garbage -d
+_log "Deleting nix generations older than 7 days and collecting garbage"
+nix-collect-garbage --delete-older-than 7d
+sudo nix-collect-garbage --delete-older-than 7d
 _log "Optimising nix store"
 nix-store --optimise

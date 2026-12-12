@@ -7,5 +7,7 @@ with pkgs; [
   mariadb
   postgresql
   talosctl
+  # Prebuilt, unlike vault
+  vault-bin
   wireguard-tools
 ]

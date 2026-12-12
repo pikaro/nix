@@ -28,8 +28,7 @@ with pkgs; [
           boto3
           customtkinter
           gitpython
-          # FIXME: BROKEN
-          # datamodel-code-generator
+          datamodel-code-generator
           mdformat
           mdformat-gfm
           mdformat-mkdocs

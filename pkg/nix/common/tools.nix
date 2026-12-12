@@ -1,29 +1,29 @@
 {pkgs}:
 with pkgs; [
   bitwarden-cli
-  # FIXME: BROKEN
-  #choose-gui
+  choose-gui
   coreutils
   fd
   graphviz
   imagemagick
   jd-diff-patch
   jless
+  llama-cpp
   marp-cli
+  mas
   mcp-proxy
   md2pdf
   mermaid-cli
   nix-tree
   pandoc
-  # FIXME: BROKEN
-  # plantuml
+  plantuml
+  prek
   rlwrap
   sketchybar
   sqlite
   starship
   tenv
-  # FIXME: OUTDATED
-  # tree-sitter
+  tree-sitter
   weechat
   yq-go
 ]

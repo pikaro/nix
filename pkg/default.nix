@@ -1,9 +1,18 @@
 {
   lib,
   utils,
+  inputs,
   ...
-}: {pkgs, ...}: {
-  environment.systemPackages = lib.concatMap (file: import file {inherit pkgs;}) (utils.imp.getImports' ./nix);
+}: {pkgs, ...}: let
+  # Top-level packages to install from the stable branch while unstable does not build them
+  fromStable = [];
+  pkgsStable = import inputs.nixpkgs-stable {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    inherit (pkgs) config;
+  };
+  packages = pkgs // lib.getAttrs fromStable pkgsStable;
+in {
+  environment.systemPackages = lib.concatMap (file: import file {pkgs = packages;}) (utils.imp.getImports' ./nix);
 
   homebrew = let
     casks = lib.concatMap (path: import path) (utils.imp.getImports' ./brew/casks);
@@ -13,9 +22,10 @@
   in {
     enable = true;
     onActivation = {
-      autoUpdate = true;
-      cleanup = "zap";
-      upgrade = true;
+      # apply.sh -u upgrades Homebrew and App Store packages
+      autoUpdate = false;
+      cleanup = "uninstall";
+      upgrade = false;
       extraFlags = [
         "--force-cleanup"
       ];

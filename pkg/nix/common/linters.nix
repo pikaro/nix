@@ -1,10 +1,10 @@
 {pkgs}:
 with pkgs; [
   ansible-lint
-  # FIXME: BROKEN
-  # hadolint
+  hadolint
   kubeconform
   kubent
+  markdownlint-cli2
   shellcheck
   yamllint
 ]
